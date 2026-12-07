@@ -287,7 +287,7 @@ export function ReservationForm({
                       <div>
                         <span className="font-body font-medium text-stone-900 block">
                           {pkg.name}
-                          {isPackageSoldOut(pkg) ? ' (Sold out 2026 — 2027 interest)' : ''}
+                          {isPackageSoldOut(pkg) ? ' (2027 interest)' : ''}
                         </span>
                         <span className="font-body text-sm text-emerald-800 mt-1 flex flex-wrap items-center gap-2">
                           {isDiscounted ? (
@@ -299,7 +299,7 @@ export function ReservationForm({
                               </span>
                             </>
                           ) : (
-                            <>{formatPackagePrice(pkg.price)} per couple</>
+                            <>{formatPackagePrice(pkg.nextYearPrice ?? pkg.price)} per couple{pkg.nextYearPrice !== undefined ? ' (2027)' : ''}</>
                           )}
                         </span>
                         <span className="font-body text-sm text-stone-500 mt-1 block leading-relaxed">{pkg.desc}</span>

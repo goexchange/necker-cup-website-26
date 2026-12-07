@@ -15,7 +15,7 @@ export function PackageCardFooter({ pkg, onReserve }: PackageCardFooterProps) {
   const { showPricing, showAvailability } = packageDisplaySettings;
   const soldOut = isPackageSoldOut(pkg);
   const ctaLabel = soldOut
-    ? pkg.nextYearCta ?? 'Sold Out'
+    ? pkg.nextYearCta ?? 'Unavailable'
     : getPackageCtaLabel();
   const canReserve = !soldOut || Boolean(pkg.nextYearCta);
 
@@ -23,8 +23,9 @@ export function PackageCardFooter({ pkg, onReserve }: PackageCardFooterProps) {
     <div className="relative z-30 pt-6 border-t border-stone-100 space-y-4 bg-white">
       {showPricing && (
         <div>
-          <p className="font-display text-2xl text-emerald-800">{formatPackagePrice(pkg.price)}</p>
+          <p className="font-display text-2xl text-emerald-800">{formatPackagePrice(pkg.nextYearPrice ?? pkg.price)}</p>
           <p className="font-body text-stone-400 text-xs tracking-wide uppercase mt-1">Per couple</p>
+          {pkg.nextYearPrice !== undefined && <p className="font-body text-sm text-stone-700 mt-2">2027 pricing</p>}
         </div>
       )}
 
@@ -32,12 +33,12 @@ export function PackageCardFooter({ pkg, onReserve }: PackageCardFooterProps) {
         <div className="space-y-1">
           <p className={`font-body text-sm font-medium ${soldOut ? 'text-rose-700' : 'text-stone-700'}`}>
             {soldOut
-              ? 'Sold out for 2026'
+              ? '2027 inquiries'
               : 'Limited availability'}
           </p>
           {soldOut && (
             <p className="font-body text-stone-500 text-xs">
-              We are sold out of this package — reserve interest for 2027.
+              Register your interest for 2027.
             </p>
           )}
         </div>
