@@ -51,7 +51,7 @@ export function PackageCardFooter({ pkg, onReserve }: PackageCardFooterProps) {
           }}
           className="font-body w-full bg-emerald-800 text-white px-6 py-3 rounded-full font-medium hover:bg-emerald-700 transition-all duration-300 hover:shadow-lg text-sm tracking-wide disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-emerald-800 disabled:hover:shadow-none"
         >
-          Book Now
+          Apply Now
         </button>}
       </div>
     </div>

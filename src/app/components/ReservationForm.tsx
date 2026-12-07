@@ -76,6 +76,9 @@ const initialFormData = {
   package: '',
   numberOfGuests: '1',
   additionalComments: '',
+  introduction: '',
+  tennisLevel: '',
+  guestName: '',
 };
 
 type FormData = typeof initialFormData;
@@ -95,7 +98,7 @@ export function ReservationForm({
 }) {
   const [formData, setFormData] = useState<FormData>(initialFormData);
   const isReservation = formData.requestType === 'reservation';
-  const requestLabel = isReservation ? 'Reservation request' : 'Inquiry';
+  const requestLabel = isReservation ? 'Application' : 'Inquiry';
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [promoCode, setPromoCode] = useState('');
@@ -118,7 +121,9 @@ export function ReservationForm({
       numberOfGuests:
         nextPromoCode === MOSKITO_PROMO_CODE
           ? '2'
-          : prev.numberOfGuests,
+          : initialRequestType === 'reservation' && Number(prev.numberOfGuests) > 2
+            ? '2'
+            : prev.numberOfGuests,
     }));
   }, [isOpen, initialPackageId, initialRequestType]);
 
@@ -127,6 +132,9 @@ export function ReservationForm({
     setFormData((prev) => ({
       ...prev,
       [name]: value,
+      ...(name === 'requestType' && value === 'reservation' && Number(prev.numberOfGuests) > 2
+        ? { numberOfGuests: '2' }
+        : {}),
       ...(name === 'package' &&
       value === MOSKITO_PROMO_PACKAGE_ID &&
       promoCode === MOSKITO_PROMO_CODE
@@ -140,8 +148,20 @@ export function ReservationForm({
     setIsSubmitting(true);
     try {
       const selectedPackage = packages.find((pkg) => pkg.id === formData.package);
+      if (isReservation && !['1', '2'].includes(formData.numberOfGuests)) {
+        alert('Choose whether you are attending solo or with a guest.');
+        return;
+      }
+      if (isReservation && formData.numberOfGuests === '2' && !formData.guestName.trim()) {
+        alert('Please enter your guest’s full name.');
+        return;
+      }
       if (isReservation && !selectedPackage) {
-        alert('Choose a package to request a reservation.');
+        alert('Choose a package to apply.');
+        return;
+      }
+      if (isReservation && !formData.introduction.trim()) {
+        alert('Please add a short introduction before submitting your application.');
         return;
       }
       const hasMoskitoPromotion =
@@ -151,6 +171,11 @@ export function ReservationForm({
         : null;
       const messageLines = [
         `Request type: ${requestLabel}`,
+        ...(isReservation ? [
+          `Applicant introduction: ${formData.introduction.trim()}`,
+          `Tennis level: ${formData.tennisLevel}`,
+          ...(Number(formData.numberOfGuests) > 1 ? [`Guest name: ${formData.guestName.trim()}`] : []),
+        ] : []),
         ...(promoCode ? [`Promotion Code: ${promoCode}`] : []),
         ...(selectedPackagePrice !== null
           ? [
@@ -216,7 +241,7 @@ export function ReservationForm({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 bg-white border-b border-stone-200 px-5 sm:px-8 py-5 sm:py-6 flex items-center justify-between z-10">
-          <h2 className="font-display text-2xl sm:text-3xl text-stone-900">Inquire or Request a Reservation</h2>
+          <h2 className="font-display text-2xl sm:text-3xl text-stone-900">{isReservation ? 'Necker Cup Application' : 'Necker Cup Inquiry'}</h2>
           <button type="button" onClick={onClose} className="w-10 h-10 rounded-full hover:bg-stone-100 flex items-center justify-center transition-colors">
             <X className="w-6 h-6 text-stone-600" />
           </button>
@@ -241,10 +266,10 @@ export function ReservationForm({
                 </label>
                 <label className="flex items-center gap-2">
                   <input type="radio" name="requestType" value="reservation" checked={isReservation} onChange={handleChange} />
-                  Request a reservation
+                  Apply for a spot
                 </label>
               </div>
-              {isReservation && <p className="mt-2 text-sm text-stone-600">Choose a package. Our team will confirm availability with you.</p>}
+              {isReservation && <p className="mt-2 text-sm text-stone-600">Choose a package and tell us a little about yourself. Our team will review your application and follow up about availability and next steps.</p>}
             </fieldset>
             {promoCode && (
               <div className="rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4" role="status">
@@ -340,15 +365,48 @@ export function ReservationForm({
             <div>
               <h3 className="font-display text-xl text-stone-900 mb-4">Booking Details</h3>
               <div>
-                <label className="font-body text-sm text-stone-700 mb-2 block">Number of Guests *</label>
-                <select name="numberOfGuests" value={formData.numberOfGuests} onChange={handleChange} required className="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800/20 outline-none font-body">
-                  {[1, 2, 3, 4, 5, 6].map((num) => (
+                <label htmlFor="party-size" className="font-body text-sm text-stone-700 mb-2 block">{isReservation ? 'Who is attending?' : 'Number of Guests'}</label>
+                <select id="party-size" name="numberOfGuests" value={formData.numberOfGuests} onChange={handleChange} required className="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800/20 outline-none font-body">
+                  {isReservation ? (
+                    <>
+                      <option value="1">Just me (1 person)</option>
+                      <option value="2">Me and a guest (2 people)</option>
+                    </>
+                  ) : [1, 2, 3, 4, 5, 6].map((num) => (
                     <option key={num} value={num}>{num} {num === 1 ? 'Guest' : 'Guests'}</option>
                   ))}
                 </select>
               </div>
             </div>
 
+            {isReservation && (
+              <fieldset className="grid gap-4 sm:grid-cols-2">
+                <legend className="font-display text-xl text-stone-900 mb-3">Player and guest details</legend>
+                <label className="font-body text-sm text-stone-700">
+                  Tennis level
+                  <select name="tennisLevel" value={formData.tennisLevel} onChange={handleChange} required className="mt-2 block w-full rounded-xl border border-stone-300 bg-white px-4 py-3">
+                    <option value="">Select your level</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                    <option>Competitive</option>
+                    <option>Spectator / not playing</option>
+                  </select>
+                </label>
+                {Number(formData.numberOfGuests) > 1 && (
+                  <label className="font-body text-sm text-stone-700">
+                    Guest full name
+                    <input name="guestName" value={formData.guestName} onChange={handleChange} required maxLength={150} className="mt-2 block w-full rounded-xl border border-stone-300 px-4 py-3" />
+                  </label>
+                )}
+              </fieldset>
+            )}
+            {isReservation && (
+              <div>
+                <label htmlFor="applicant-introduction" className="font-display text-xl text-stone-900 mb-3 block">Tell us a little about yourself</label>
+                <textarea id="applicant-introduction" name="introduction" value={formData.introduction} onChange={handleChange} required maxLength={1000} rows={4} placeholder="What interests you about joining the Necker Cup?" className="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800/20 outline-none font-body" />
+              </div>
+            )}
             <div>
               <h3 className="font-display text-xl text-stone-900 mb-4">Additional Questions</h3>
               <div>
@@ -357,12 +415,19 @@ export function ReservationForm({
               </div>
             </div>
 
+            {isReservation && (
+              <section aria-labelledby="booking-terms-heading" className="rounded-xl border border-stone-200 bg-stone-50 p-4 font-body text-sm text-stone-700">
+                <h3 id="booking-terms-heading" className="mb-2 font-semibold text-stone-900">Booking terms</h3>
+                <p>Submitting an application does not secure a spot. Your booking is secured only once the formal booking agreement has been signed and the 50% deposit has been received.</p>
+                <p className="mt-2">The remaining balance must be paid in full before September 15, 2027. No payment is collected with this application.</p>
+              </section>
+            )}
             <div className="pt-6 border-t border-stone-200 flex gap-4">
               <button type="button" onClick={onClose} className="flex-1 px-6 py-4 rounded-xl border-2 border-stone-300 text-stone-700 font-body font-medium hover:bg-stone-50 transition-all">
                 Cancel
               </button>
               <button type="submit" disabled={isSubmitting} className="flex-1 px-6 py-4 rounded-xl bg-emerald-800 text-white font-body font-medium hover:bg-emerald-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-                {isSubmitting ? 'Submitting...' : isReservation ? 'Request Reservation' : 'Send Inquiry'}
+                {isSubmitting ? 'Submitting...' : isReservation ? 'Submit Application' : 'Send Inquiry'}
               </button>
             </div>
           </form>

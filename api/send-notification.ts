@@ -16,9 +16,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     const { first_name, last_name, email, phone, package_interest, message } = req.body;
-    const requestLabel = typeof message === 'string' && message.startsWith('Request type: Inquiry\n')
-      ? 'Inquiry'
-      : 'Reservation Request';
+    const isApplication = typeof message === 'string' && message.startsWith('Request type: Application\n');
+    const requestLabel = isApplication ? 'Application' : 'Inquiry';
 
     const packageLabel = package_interest
       ? package_interest.replace(/_/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase())
@@ -95,7 +94,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         </p>
 
         <p style="color: #44403c; font-size: 16px; line-height: 1.7; margin-bottom: 20px;">
-          We received your inquiry for the <strong style="color: #1c4532;">${packageLabel}</strong> package and would love to personally walk you through everything the Necker Cup has to offer and answer any questions you may have.
+          ${isApplication
+            ? 'We received your application. Our team will review it and follow up about availability and next steps.'
+            : 'We received your inquiry and will follow up to answer your questions.'}
         </p>
 
         <p style="color: #44403c; font-size: 16px; line-height: 1.7; margin-bottom: 24px;">
