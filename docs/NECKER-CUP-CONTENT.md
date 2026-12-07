@@ -224,7 +224,7 @@ When they say "at leisure," guests have full access to everything the island has
 
 **Rem Reynolds**, Owner and Press Contact
 rem@premierlive.com
-+1 678.478.6649
++1 678-478-6649
 
 ---
 
