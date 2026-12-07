@@ -68,6 +68,7 @@ async function insertIntoNeckerCupInquiries(data: {
 }
 
 const initialFormData = {
+  requestType: 'inquiry',
   firstName: '',
   lastName: '',
   email: '',
@@ -89,6 +90,8 @@ export function ReservationForm({
   initialPackageId?: string | null;
 }) {
   const [formData, setFormData] = useState<FormData>(initialFormData);
+  const isReservation = formData.requestType === 'reservation';
+  const requestLabel = isReservation ? 'Reservation request' : 'Inquiry';
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [promoCode, setPromoCode] = useState('');
@@ -132,12 +135,17 @@ export function ReservationForm({
     setIsSubmitting(true);
     try {
       const selectedPackage = packages.find((pkg) => pkg.id === formData.package);
+      if (isReservation && !selectedPackage) {
+        alert('Choose a package to request a reservation.');
+        return;
+      }
       const hasMoskitoPromotion =
         promoCode === MOSKITO_PROMO_CODE && selectedPackage?.id === MOSKITO_PROMO_PACKAGE_ID;
       const selectedPackagePrice = hasMoskitoPromotion && selectedPackage
         ? getPackagePrice(selectedPackage.price, selectedPackage.id, promoCode)
         : null;
       const messageLines = [
+        `Request type: ${requestLabel}`,
         ...(promoCode ? [`Promotion Code: ${promoCode}`] : []),
         ...(selectedPackagePrice !== null
           ? [
@@ -180,7 +188,6 @@ export function ReservationForm({
       }
 
       setSubmitSuccess(true);
-      alert('Reservation submitted successfully.\nOur team will contact you within 24 hours.');
       setTimeout(() => {
         setSubmitSuccess(false);
         setFormData(initialFormData);
@@ -204,7 +211,7 @@ export function ReservationForm({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 bg-white border-b border-stone-200 px-5 sm:px-8 py-5 sm:py-6 flex items-center justify-between z-10">
-          <h2 className="font-display text-2xl sm:text-3xl text-stone-900">Reserve Your Spot</h2>
+          <h2 className="font-display text-2xl sm:text-3xl text-stone-900">Inquire or Request a Reservation</h2>
           <button type="button" onClick={onClose} className="w-10 h-10 rounded-full hover:bg-stone-100 flex items-center justify-center transition-colors">
             <X className="w-6 h-6 text-stone-600" />
           </button>
@@ -215,11 +222,25 @@ export function ReservationForm({
             <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-6 animate-pulse">
               <Check className="w-12 h-12 text-emerald-800" />
             </div>
-            <h3 className="font-display text-3xl text-emerald-800 mb-4">Reservation Submitted Successfully!</h3>
-            <p className="font-body text-lg text-stone-700 mb-4">Your reservation has been saved. Our team will contact you within 24 hours.</p>
+            <h3 className="font-display text-3xl text-emerald-800 mb-4">{requestLabel} received</h3>
+            <p className="font-body text-lg text-stone-700 mb-4">Our team will follow up with you directly.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="p-5 sm:p-8 space-y-6">
+            <fieldset>
+              <legend className="font-display text-xl text-stone-900 mb-3">How can we help?</legend>
+              <div className="flex flex-wrap gap-4 font-body">
+                <label className="flex items-center gap-2">
+                  <input type="radio" name="requestType" value="inquiry" checked={!isReservation} onChange={handleChange} />
+                  Inquire
+                </label>
+                <label className="flex items-center gap-2">
+                  <input type="radio" name="requestType" value="reservation" checked={isReservation} onChange={handleChange} />
+                  Request a reservation
+                </label>
+              </div>
+              {isReservation && <p className="mt-2 text-sm text-stone-600">Choose a package. Our team will confirm availability with you.</p>}
+            </fieldset>
             {promoCode && (
               <div className="rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4" role="status">
                 <p className="font-body text-xs font-semibold tracking-[0.16em] uppercase text-amber-800 mb-1">
@@ -261,7 +282,7 @@ export function ReservationForm({
             </div>
 
             <div>
-              <h3 className="font-display text-xl text-stone-900 mb-4">Package Selection</h3>
+              <h3 className="font-display text-xl text-stone-900 mb-4">Package Selection{!isReservation && ' (optional)'}</h3>
               <div className="space-y-3">
                 {packages.map((pkg) => {
                   const displayedPrice = getPackagePrice(pkg.price, pkg.id, promoCode);
@@ -279,6 +300,7 @@ export function ReservationForm({
                       <input
                         type="radio"
                         name="package"
+                        required={isReservation}
                         value={pkg.id}
                         checked={formData.package === pkg.id}
                         onChange={handleChange}
@@ -335,7 +357,7 @@ export function ReservationForm({
                 Cancel
               </button>
               <button type="submit" disabled={isSubmitting} className="flex-1 px-6 py-4 rounded-xl bg-emerald-800 text-white font-body font-medium hover:bg-emerald-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-                {isSubmitting ? 'Submitting...' : 'Submit Reservation'}
+                {isSubmitting ? 'Submitting...' : isReservation ? 'Request Reservation' : 'Send Inquiry'}
               </button>
             </div>
           </form>

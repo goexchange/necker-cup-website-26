@@ -16,6 +16,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     const { first_name, last_name, email, phone, package_interest, message } = req.body;
+    const requestLabel = typeof message === 'string' && message.startsWith('Request type: Inquiry\n')
+      ? 'Inquiry'
+      : 'Reservation Request';
 
     const packageLabel = package_interest
       ? package_interest.replace(/_/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase())
@@ -24,7 +27,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const emailHtml = `
       <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #fafaf9; border-radius: 12px;">
         <h1 style="color: #1c4532; font-size: 24px; margin-bottom: 24px; border-bottom: 2px solid #1c4532; padding-bottom: 12px;">
-          New Necker Cup Reservation
+          New Necker Cup ${requestLabel}
         </h1>
         <table style="width: 100%; border-collapse: collapse;">
           <tr>
@@ -64,7 +67,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       body: JSON.stringify({
         personalizations: [{ to: [{ email: NOTIFICATION_EMAIL }] }],
         from: { email: FROM_EMAIL, name: 'Necker Cup' },
-        subject: `New Reservation: ${first_name} ${last_name} — ${packageLabel}`,
+        subject: `New ${requestLabel}: ${first_name} ${last_name} — ${packageLabel}`,
         content: [{ type: 'text/html', value: emailHtml }],
       }),
     });

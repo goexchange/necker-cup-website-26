@@ -28,6 +28,7 @@ const agenda = [
 const sponsors = { presenting: ['Virgin Limited Edition', 'Premier Live'], premier: ['IGY Trident', 'Northrop & Johnson', 'Fraser Yachts', 'MarineMax'], partners: ['Inglot Cosmetics', 'Mallory Agency', 'Red Hospitality'] };
 
 const heroSlides = [
+  '/images/necker-cup-hero-group.jpg',
   publicImages.crowdPavilionCourt,
   publicImages.groupPhotoMoskito,
   publicImages.legendsMusicBand,
