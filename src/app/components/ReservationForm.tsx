@@ -206,13 +206,16 @@ export function ReservationForm({
         return;
       }
 
-      // Send email notification (fire-and-forget, don't block the success flow)
+      // The submission is already saved. A notification failure must not trigger a second insert.
       try {
-        await fetch('/api/send-notification', {
+        const notification = await fetch('/api/send-notification', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(submissionData),
         });
+        if (!notification.ok) {
+          throw new Error(`Notification service returned HTTP ${notification.status}`);
+        }
       } catch (emailErr) {
         console.error('[ReservationForm] Email notification failed:', emailErr);
       }

@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
-const NOTIFICATION_EMAIL = 'rem@goexchange.ai';
+const NOTIFICATION_EMAIL = 'rem@premierlive.com';
 const FROM_EMAIL = process.env.SENDGRID_FROM_EMAIL || 'noreply@neckercup.com';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -64,7 +64,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         Authorization: `Bearer ${SENDGRID_API_KEY}`,
       },
       body: JSON.stringify({
-        personalizations: [{ to: [{ email: NOTIFICATION_EMAIL }] }],
+        personalizations: [
+          { to: [{ email: NOTIFICATION_EMAIL }] },
+          { to: [{ email: 'rem@goexchange.ai' }] },
+        ],
         from: { email: FROM_EMAIL, name: 'Necker Cup' },
         subject: `New ${requestLabel}: ${first_name} ${last_name} — ${packageLabel}`,
         content: [{ type: 'text/html', value: emailHtml }],
@@ -119,7 +122,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             Phone: <a href="tel:6784786649" style="color: #1c4532; text-decoration: none;">678.478.6649</a>
           </p>
           <p style="color: #44403c; font-size: 14px; margin: 0;">
-            Email: <a href="mailto:rem@goexchange.ai" style="color: #1c4532; text-decoration: none;">rem@goexchange.ai</a>
+            Email: <a href="mailto:${NOTIFICATION_EMAIL}" style="color: #1c4532; text-decoration: none;">${NOTIFICATION_EMAIL}</a>
           </p>
         </div>
 
