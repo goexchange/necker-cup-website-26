@@ -1,11 +1,10 @@
 import { useState, useEffect, startTransition } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Play, ChevronDown, Check, X } from 'lucide-react';
+import { Play, ChevronDown, X } from 'lucide-react';
 import { useReservationForm } from '@/app/context/ReservationFormContext';
 import { publicImages } from '@/app/lib/publicImages';
-import { packages, isPackageSoldOut } from '@/app/data/packages';
+import { packages } from '@/app/data/packages';
 import { PackageCardFooter } from '@/app/components/PackageCardFooter';
-import { PackageSoldOutBanner } from '@/app/components/PackageSoldOutBanner';
 
 const galleryImages = [
   publicImages.crowdPavilionCourt,
@@ -36,7 +35,6 @@ const heroSlides = [
 ];
 
 export function HomePage() {
-  const [activePackage, setActivePackage] = useState(1);
   const [showVideo, setShowVideo] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const { openForm } = useReservationForm();
@@ -73,8 +71,8 @@ export function HomePage() {
         <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-black/40 to-transparent" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12 pb-20 lg:pb-32">
           <div className="max-w-3xl">
-            <p className="font-body text-white/70 text-sm tracking-[0.3em] uppercase mb-6 animate-fade-up">November 29 – December 4, 2026</p>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl text-white leading-[0.95] mb-4 animate-fade-up-delay-1 text-shadow-hero">Necker Cup 26</h1>
+            <p className="font-body text-white/70 text-sm tracking-[0.3em] uppercase mb-6 animate-fade-up">November 27 – December 2, 2027</p>
+            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl text-white leading-[0.95] mb-4 animate-fade-up-delay-1 text-shadow-hero">Necker Cup 2027</h1>
             <p className="font-display text-xl md:text-2xl text-white/90 mb-8 animate-fade-up-delay-1">Fun, friendship, charity - and tennis</p>
             <p className="font-body text-lg md:text-xl text-white/90 leading-relaxed max-w-xl mb-10 animate-fade-up-delay-2">Will you join us for the 15th Annual Necker Cup? World-class pro-am tennis, golf, music, charity dinner & End of the World party—and much more.</p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 animate-fade-up-delay-3">
@@ -256,13 +254,11 @@ export function HomePage() {
           <div className="text-center mb-16">
             <p className="font-body text-emerald-800 text-sm tracking-[0.2em] uppercase mb-4">Event Packages</p>
             <h2 className="font-display text-4xl md:text-5xl text-stone-900 mb-4">Necker Cup Pro-Am <span className="italic">Player & Spectator</span></h2>
-            <p className="font-body text-stone-600 max-w-2xl mx-auto">November 29 – December 4, 2026. Stay on Necker Island or at the Branson Beach Estate on Moskito Island (5–7 min boat ride).</p>
+            <p className="font-body text-stone-600 max-w-2xl mx-auto">November 27 – December 2, 2027. Stay on Necker Island or at the Branson Beach Estate on Moskito Island (5–7 min boat ride).</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            {packages.map((pkg, i) => (
-              <div key={pkg.id} className={`group relative overflow-hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 transition-all duration-500 cursor-pointer ${activePackage === i ? 'shadow-2xl shadow-emerald-900/10 scale-[1.02] ring-2 ring-emerald-800/20' : 'shadow-lg hover:shadow-xl hover:scale-[1.01]'}`} onClick={() => setActivePackage(i)}>
-                {isPackageSoldOut(pkg) && <PackageSoldOutBanner />}
-                {activePackage === i && !isPackageSoldOut(pkg) && <div className="absolute top-6 right-6 w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center"><Check className="w-5 h-5 text-white" /></div>}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            {packages.map((pkg) => (
+              <div key={pkg.id} className="flex flex-col rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
                 <p className="font-body text-stone-400 text-xs tracking-widest uppercase mb-4">{pkg.nights}</p>
                 <h3 className="font-display text-2xl lg:text-3xl text-stone-900 mb-4 leading-tight">{pkg.name}</h3>
                 <p className="font-body text-stone-500 mb-8 leading-relaxed text-sm">{pkg.desc}</p>
@@ -554,8 +550,8 @@ export function HomePage() {
 
       <section className="py-24 bg-gradient-to-br from-emerald-900 to-teal-800 text-white">
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
-          <h2 className="font-display text-4xl md:text-5xl mb-6">Join Us at the 2026 Necker Cup</h2>
-          <p className="font-body text-white/80 text-lg mb-10">November 29 – December 4, 2026 · Necker Island, BVI</p>
+          <h2 className="font-display text-4xl md:text-5xl mb-6">Join Us at the 2027 Necker Cup</h2>
+          <p className="font-body text-white/80 text-lg mb-10">November 27 – December 2, 2027 · Necker Island, BVI</p>
           <button onClick={openForm} className="font-body bg-white text-stone-900 px-10 py-4 rounded-full font-medium hover:bg-stone-100 transition-all duration-300 hover:shadow-2xl hover:scale-105">Reserve Your Spot Now</button>
         </div>
       </section>

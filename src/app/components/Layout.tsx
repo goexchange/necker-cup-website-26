@@ -5,13 +5,13 @@ import { Footer } from '@/app/components/Footer';
 import { ReservationForm } from '@/app/components/ReservationForm';
 
 export function Layout() {
-  const { isOpen, closeForm, selectedPackageId } = useReservationForm();
+  const { isOpen, closeForm, selectedPackageId, requestType } = useReservationForm();
   return (
     <>
       <Nav />
       <Outlet />
       <Footer />
-      <ReservationForm isOpen={isOpen} onClose={closeForm} initialPackageId={selectedPackageId} />
+      <ReservationForm isOpen={isOpen} onClose={closeForm} initialPackageId={selectedPackageId} initialRequestType={requestType} />
     </>
   );
 }

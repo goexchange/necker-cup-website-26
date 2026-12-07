@@ -80,14 +80,18 @@ const initialFormData = {
 
 type FormData = typeof initialFormData;
 
+import type { RequestType } from '@/app/context/ReservationFormContext';
+
 export function ReservationForm({
   isOpen,
   onClose,
   initialPackageId = null,
+  initialRequestType = 'inquiry',
 }: {
   isOpen: boolean;
   onClose: () => void;
   initialPackageId?: string | null;
+  initialRequestType?: RequestType;
 }) {
   const [formData, setFormData] = useState<FormData>(initialFormData);
   const isReservation = formData.requestType === 'reservation';
@@ -109,13 +113,14 @@ export function ReservationForm({
     setPromoCode(nextPromoCode);
     setFormData((prev) => ({
       ...prev,
+      requestType: initialRequestType,
       package: nextPackageId ?? prev.package,
       numberOfGuests:
         nextPromoCode === MOSKITO_PROMO_CODE
           ? '2'
           : prev.numberOfGuests,
     }));
-  }, [isOpen, initialPackageId]);
+  }, [isOpen, initialPackageId, initialRequestType]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;

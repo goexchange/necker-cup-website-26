@@ -31,7 +31,7 @@ export const packageDisplaySettings = {
 };
 
 const sharedIncludes = [
-  'Stay on Necker Island or Branson Beach Estate on Moskito Island (5 nights, Nov 29 – Dec 4, 2026)',
+  'Stay on Necker Island or Branson Beach Estate on Moskito Island (5 nights, Nov 27 – Dec 2, 2027)',
   'Enjoy meals, events and parties, including the End of the World party, on Necker Island',
 ];
 
@@ -40,7 +40,7 @@ export const packages: EventPackage[] = [
     id: 'player_necker',
     name: 'Pro-Am: Player — Necker Island',
     nights: '5 Nights / couple',
-    desc: 'Stay on Necker Island for 5 nights (November 29 - December 4, 2026). Enjoy meals, events and parties, including the End of the World party, on Necker Island. One 2-person playing team spot to play in the Necker Cup.',
+    desc: 'Stay on Necker Island for 5 nights (November 27 – December 2, 2027). Enjoy meals, events and parties, including the End of the World party, on Necker Island. One 2-person playing team spot to play in the Necker Cup.',
     includes: [...sharedIncludes, 'One 2-person playing team spot to play in the Necker Cup'],
     price: 109750,
     nextYearPrice: 114975,
@@ -52,7 +52,7 @@ export const packages: EventPackage[] = [
     id: 'player_moskito',
     name: 'Pro-Am: Player — Branson Estate, Moskito',
     nights: '5 Nights / couple',
-    desc: 'Stay at the Branson Estate on Moskito Island for 5 nights (November 29 - December 4, 2026). Enjoy meals, events and parties, including the End of the World party, on Necker Island. One 2-person playing team spot to play in the Necker Cup.',
+    desc: 'Stay at the Branson Estate on Moskito Island for 5 nights (November 27 – December 2, 2027). Enjoy meals, events and parties, including the End of the World party, on Necker Island. One 2-person playing team spot to play in the Necker Cup.',
     includes: [...sharedIncludes, 'One 2-person playing team spot to play in the Necker Cup'],
     price: 99250,
     spotsRemaining: 0,
@@ -63,7 +63,7 @@ export const packages: EventPackage[] = [
     id: 'spectator_necker',
     name: 'Pro-Am: Spectator — Necker Island',
     nights: '5 Nights / couple',
-    desc: 'Stay on Necker Island for 5 nights (November 29 - December 4, 2026). Enjoy meals, events and parties, including the End of the World party, on Necker Island. Watch all the fun of the Necker Cup while mixing and mingling with pros, legends and celebrities.',
+    desc: 'Stay on Necker Island for 5 nights (November 27 – December 2, 2027). Enjoy meals, events and parties, including the End of the World party, on Necker Island. Watch all the fun of the Necker Cup while mixing and mingling with pros, legends and celebrities.',
     includes: [...sharedIncludes, 'Watch all the fun of the Necker Cup and mix with pros, legends and celebrities'],
     price: 78750,
     spotsRemaining: 1,
@@ -73,7 +73,7 @@ export const packages: EventPackage[] = [
     id: 'spectator_moskito',
     name: 'Pro-Am: Spectator — Branson Estate, Moskito',
     nights: '5 Nights / couple',
-    desc: 'Stay at the Branson Estate on Moskito Island for 5 nights (November 29 - December 4, 2026). Enjoy meals, events and parties, including the End of the World party, on Necker Island. Watch all the fun of the Necker Cup while mixing and mingling with pros, legends and celebrities.',
+    desc: 'Stay at the Branson Estate on Moskito Island for 5 nights (November 27 – December 2, 2027). Enjoy meals, events and parties, including the End of the World party, on Necker Island. Watch all the fun of the Necker Cup while mixing and mingling with pros, legends and celebrities.',
     includes: [...sharedIncludes, 'Watch all the fun of the Necker Cup and mix with pros, legends and celebrities'],
     price: 67250,
     spotsRemaining: 8,

@@ -7,10 +7,10 @@ export function Footer() {
         <div className="grid md:grid-cols-2 gap-12 mb-16">
           <div>
             <div className="flex items-center mb-6">
-              <img src="/images/nclogo.png" alt="Necker Cup 2026" className="h-16 w-auto" />
+              <img src="/images/nclogo.png" alt="Necker Cup" className="h-16 w-auto" />
             </div>
             <p className="font-body text-stone-400 text-sm leading-relaxed">
-              Tennis Pro-Am &middot; November 29 – December 4, 2026 &middot; Necker Island, BVI. Benefits National Tennis Foundation &amp; Virgin Unite.
+              Tennis Pro-Am &middot; November 27 – December 2, 2027 &middot; Necker Island, BVI. Benefits National Tennis Foundation &amp; Virgin Unite.
             </p>
           </div>
           <div>

@@ -1,10 +1,13 @@
 import { createContext, useContext, useState, useLayoutEffect, useCallback, ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
+export type RequestType = 'inquiry' | 'reservation';
+
 type ReservationFormContextType = {
   isOpen: boolean;
   selectedPackageId: string | null;
-  openForm: (packageId?: string) => void;
+  requestType: RequestType;
+  openForm: (packageId?: string, requestType?: RequestType) => void;
   closeForm: () => void;
 };
 
@@ -18,6 +21,7 @@ function reserveQueryOpensModal(value: string | null): boolean {
 
 export function ReservationFormProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [requestType, setRequestType] = useState<RequestType>('inquiry');
   const [selectedPackageId, setSelectedPackageId] = useState<string | null>(null);
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -33,7 +37,8 @@ export function ReservationFormProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const openForm = useCallback((packageId?: string) => {
+  const openForm = useCallback((packageId?: string, type: RequestType = 'inquiry') => {
+    setRequestType(type);
     setSelectedPackageId(packageId ?? null);
     setIsOpen(true);
   }, []);
@@ -61,6 +66,7 @@ export function ReservationFormProvider({ children }: { children: ReactNode }) {
       value={{
         isOpen,
         selectedPackageId,
+        requestType,
         openForm,
         closeForm,
       }}
