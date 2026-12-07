@@ -355,7 +355,7 @@ export function ArtistInvitePage() {
           <div className="mx-auto mt-12 max-w-[420px] border-t border-stone-200 pt-8">
             <p className="font-display text-2xl font-semibold text-[#1a3a3f]">Rem Reynolds</p>
             <p className="font-body mt-1 text-sm leading-6 text-stone-500">
-              Co-Founder, Necker Cup
+              Owner, Necker Cup
               <br />
               rem@premierlive.com · 678.478.6649
             </p>

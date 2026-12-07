@@ -32,8 +32,10 @@ export function Footer() {
         </div>
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 pt-10 border-t border-stone-800">
           <div className="flex flex-wrap items-center gap-6 md:gap-8">
+            <span className="font-body text-sm text-white">Rem Reynolds, Owner</span>
+            <a href="mailto:rem@premierlive.com" className="font-body text-sm text-white hover:text-stone-300 transition-colors">rem@premierlive.com</a>
             <a href="tel:+16784786649" className="font-body text-sm text-white hover:text-stone-300 transition-colors">CALL: 678.478.6649</a>
-            {['Privacy Policy', 'Terms & Conditions', 'Contact'].map(link => (
+            {['Privacy Policy', 'Terms & Conditions'].map(link => (
               <a key={link} href="#" className="font-body text-sm text-white hover:text-stone-300 transition-colors">{link}</a>
             ))}
           </div>

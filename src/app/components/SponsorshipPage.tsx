@@ -344,7 +344,7 @@ export function SponsorshipPage({ onNavigateHome, onNavigate }: SponsorshipPageP
             </button>
           </div>
           <p className="font-body text-white/60 text-sm mt-8">
-            Contact: <a href="mailto:partnerships@neckercup.com" className="underline hover:text-white">partnerships@neckercup.com</a>
+            Contact: <a href="mailto:rem@premierlive.com" className="underline hover:text-white">rem@premierlive.com</a>
           </p>
         </div>
       </section>

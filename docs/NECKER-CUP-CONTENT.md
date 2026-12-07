@@ -4,9 +4,9 @@
 
 ![Necker Island Aerial](https://www.virginlimitededition.com/media/fqxjncjn/necker-island-aerial-6.jpg)
 
-The Necker Cup is a six-day, five-night all-inclusive pro-am tennis tournament held on Sir Richard Branson's private Necker Island in the British Virgin Islands. Founded in 2011 by **Remington Reynolds**, **Trevor Short**, and **Mike Richards (DJ Mehow)**, the event has grown into one of the most talked-about gatherings in the world of luxury tennis, bringing together Grand Slam champions, business leaders, musicians, and celebrities for a week of competition, connection, and charity.
+The Necker Cup is a six-day, five-night all-inclusive pro-am tennis tournament held on Sir Richard Branson's private Necker Island in the British Virgin Islands. Founded in 2011, the event has grown into one of the most talked-about gatherings in the world of luxury tennis, bringing together Grand Slam champions, business leaders, musicians, and celebrities for a week of competition, connection, and charity.
 
-The event is organized by **Premier Live** and **Mehow**, and is powered by the vision of creating something that goes beyond just a tennis tournament. It's part vacation, part networking summit, part music festival, and part charity fundraiser, all set against one of the most stunning backdrops on the planet.
+The event is organized by **Premier Live**, and is powered by the vision of creating something that goes beyond just a tennis tournament. It's part vacation, part networking summit, part music festival, and part charity fundraiser, all set against one of the most stunning backdrops on the planet.
 
 ---
 
@@ -189,7 +189,7 @@ When they say "at leisure," guests have full access to everything the island has
 
 | Year | Notable Highlights |
 |---|---|
-| **2011** | Inaugural Necker Cup founded by Rem Reynolds, Trevor Short, and Mike Richards |
+| **2011** | Inaugural Necker Cup |
 | **2012-2015** | Event grows rapidly; Djokovic, Nadal, Borg among early participants |
 | **2016** | 5th Annual; Stefan Edberg, Caroline Wozniacki, Fabio Fognini participate |
 | **2017** | Hurricane Irma forces relocation to Baha Mar, Bahamas; funds directed to BVI rebuilding |
@@ -222,17 +222,9 @@ When they say "at leisure," guests have full access to everything the island has
 
 ## Contact Information
 
-**Remington Reynolds**
+**Rem Reynolds**, Owner
 rem@premierlive.com
 +1 678.478.6649
-
-**Trevor Short**
-trevor@inspiringdreams.com
-+1 615.498.9087
-
-**Mike Richards**
-mike@djmehow.com
-+44 (0) 7956 305 647
 
 ---
 
@@ -240,7 +232,6 @@ mike@djmehow.com
 
 - **Official Website:** [neckercup.com](https://neckercup.com)
 - **Premier Live:** [premierlive.com](https://premierlive.com)
-- **DJ Mehow / Necker Info:** [djmehow.com/necker](https://djmehow.com/necker/)
 - **Necker Island:** [virginlimitededition.com/necker-island](https://www.virginlimitededition.com/en/necker-island)
 - **Moskito Island:** [virginlimitededition.com/moskito-island](https://www.virginlimitededition.com/en/moskito-island)
 - **Virgin Unite:** [virgin.com/unite](https://www.virgin.com/virgin-unite)
@@ -277,4 +268,4 @@ Here are direct links to publicly available Necker Cup and Necker Island imagery
 
 ---
 
-*Powered by Premier Live & Mehow*
+*Powered by Premier Live*
