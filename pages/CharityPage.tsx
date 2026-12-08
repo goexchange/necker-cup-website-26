@@ -144,10 +144,12 @@ export function CharityPage() {
               { name: 'Bryan Brothers Foundation', desc: 'Growing tennis at the grassroots level and supporting youth development through the sport.' },
               { name: 'USTA Foundation', desc: 'Using tennis as a vehicle for positive change in the lives of underserved youth across the United States.' },
               { name: 'Boys & Girls Club of Sarasota', desc: 'Providing safe, enriching after-school programs for young people in the Sarasota community.' },
+              { name: 'South Atlanta Community Tennis' },
+              { name: 'John McEnroe Foundation' },
             ].map((charity, idx) => (
               <div key={idx} className="bg-white rounded-2xl p-8 border border-stone-200 hover:shadow-lg hover:border-emerald-200 transition-all duration-300">
                 <h3 className="font-display text-xl text-stone-900 mb-3">{charity.name}</h3>
-                <p className="font-body text-stone-600 text-sm leading-relaxed">{charity.desc}</p>
+                {charity.desc && <p className="font-body text-stone-600 text-sm leading-relaxed">{charity.desc}</p>}
               </div>
             ))}
           </div>
