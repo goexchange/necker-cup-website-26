@@ -200,7 +200,7 @@ When they say "at leisure," guests have full access to everything the island has
 | **2023** | Eugenie Bouchard, Jensen Brooksby among pros |
 | **2024** | November 18-23; continued expansion of tennis and golf programming |
 | **2025** | 14th Annual; Nov 30 - Dec 5; Juan Martin Del Potro, Dominic Thiem, Mike Bryan confirmed; Andrea Bocelli and Darius Rucker perform |
-| **2026** | 15th Annual; Nov 29 - Dec 4; pricing from $67,250 to $109,750 per couple |
+| **2026** | Nov 29 - Dec 4; pricing from $67,250 to $109,750 per couple |
 
 ---
 

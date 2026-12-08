@@ -22,7 +22,6 @@ export function PackagesPage({ onNavigateHome, onNavigate }: PackagesPageProps) 
   ];
   const packages = [
     { name: 'Pro-Am: Player — Necker Island', nights: '5 Nights / couple', desc: 'Stay on Necker Island. Meals, events & parties including the End of the World party. One 2-person playing team spot in the Necker Cup.', includes: [...sharedIncludes, 'One 2-person playing team spot to play in the Necker Cup'] },
-    { name: 'Pro-Am: Player — Branson Estate, Moskito', nights: '5 Nights / couple', desc: 'Stay at the Branson Beach Estate on Moskito Island (5–7 min boat ride). Meals, events & parties on Necker. One 2-person playing team spot.', includes: [...sharedIncludes, 'One 2-person playing team spot to play in the Necker Cup'] },
     { name: 'Pro-Am: Spectator — Necker Island', nights: '5 Nights / couple', desc: 'Stay on Necker Island. Meals, events & parties including the End of the World party. Watch and mix with pros, legends and celebrities.', includes: [...sharedIncludes, 'Watch all the fun of the Necker Cup and mix with pros, legends and celebrities'] },
     { name: 'Pro-Am: Spectator — Branson Estate, Moskito', nights: '5 Nights / couple', desc: 'Stay at the Branson Beach Estate on Moskito Island. Meals, events & parties on Necker. Watch and mix with pros, legends and celebrities.', includes: [...sharedIncludes, 'Watch all the fun of the Necker Cup and mix with pros, legends and celebrities'] },
   ];

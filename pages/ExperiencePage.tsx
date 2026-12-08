@@ -51,7 +51,7 @@ const agenda = [
       { time: '4:30 PM', title: 'Pick Up Tennis', desc: 'Gather tennis equipment and make final preparations before the tournament briefing.', icon: '🎾', location: 'Beach House Pavilion' },
       { time: '7:00 PM', title: 'Welcome Cocktails', desc: 'Welcome cocktails will be served at the Great House ahead of the evening program.', icon: '🍸', location: 'Great House' },
       { time: '8:00 PM', title: 'Welcome Dinner Served', desc: 'Join us for the Opening Night Dinner at the Great House — a great chance to meet fellow guests and pros, and get a quick overview of the exciting five days of tennis and fun ahead. Great House Family Style (Dessert served around bar area to get everyone up and dancing!)', icon: '🍽️', location: 'Great House' },
-      { time: '8:30 PM', title: 'Welcome Speech', desc: 'Listen to Richard and the Founders welcome all guests to the 15th annual Necker Cup.', icon: '🎤', location: 'Great House' },
+      { time: '8:30 PM', title: 'Welcome Speech', desc: 'Listen to Richard and the Founders welcome all guests to the Necker Cup.', icon: '🎤', location: 'Great House' },
       { time: '10:00 PM', title: 'After Party with DJ - Will', desc: 'After-Party to close out the evening.', icon: '🎵', location: 'Great House' },
     ]
   },
@@ -295,6 +295,7 @@ export function ExperiencePage() {
               When they say "at leisure," guests have full access to everything the island has to offer:
               kiteboarding, sailing, wakeboarding, snorkeling, scuba diving, paddleboarding, beach tennis,
               pickleball, swimming pools, hot tubs, lemur feeding, tortoise encounters, island walks, and hiking.
+              Join the backgammon and chess tournaments or get on court for padel and pickleball clinics.
               Spa services are one of the few things not included.
             </p>
           </div>

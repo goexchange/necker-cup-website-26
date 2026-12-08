@@ -53,7 +53,7 @@ export function Nav() {
               {label}
             </Link>
           ))}
-          <a href="#press" className={linkClass}>Press</a>
+          <Link to="/press" className={linkClass}>Press</Link>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -115,9 +115,9 @@ export function Nav() {
                 {label}
               </Link>
             ))}
-            <a href="#press" onClick={() => setMobileMenuOpen(false)} className="font-body text-lg py-4 text-stone-700 hover:text-emerald-800">
+            <Link to="/press" onClick={() => setMobileMenuOpen(false)} className="font-body text-lg py-4 text-stone-700 hover:text-emerald-800">
               Press
-            </a>
+            </Link>
           </div>
           <div className="px-6 mt-auto pb-8 flex flex-col gap-3">
             <a

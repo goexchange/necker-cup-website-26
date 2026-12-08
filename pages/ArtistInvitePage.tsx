@@ -364,7 +364,7 @@ export function ArtistInvitePage() {
 
         {/* FOOTER */}
         <footer className="bg-[#0a1a1f] px-7 py-10 text-center text-xs tracking-[0.08em] text-stone-500 md:px-[60px]">
-          Necker Cup · Necker Island, BVI · 15th Annual
+          Necker Cup · Necker Island, BVI
           <br />
           <a href="https://neckercup.com" className="text-[#4ecdc4] hover:underline">
             neckercup.com
