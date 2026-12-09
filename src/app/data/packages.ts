@@ -43,7 +43,7 @@ export const packages: EventPackage[] = [
     desc: 'Stay on Necker Island for 5 nights (November 27 – December 2, 2027). Enjoy meals, events and parties, including the End of the World party, on Necker Island. One 2-person playing team spot to play in the Necker Cup.',
     includes: [...sharedIncludes, 'One 2-person playing team spot to play in the Necker Cup'],
     price: 109750,
-    nextYearPrice: 114975,
+    nextYearPrice: 119975,
     spotsRemaining: 0,
     expectedSelloutDate: '2026-09-15',
     nextYearCta: 'Reserve for 2027',
