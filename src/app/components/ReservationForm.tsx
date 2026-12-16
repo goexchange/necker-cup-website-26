@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Check, X } from 'lucide-react';
 import { EARLY_BIRD_2027, earlyBirdAvailable, formatPackagePrice, getPackageById, getPromoCodeFromUrl, isPackageSoldOut, packages, type EventPackage } from '@/app/data/packages';
 
@@ -98,7 +98,7 @@ export function ReservationForm({
   const selectedPackage = getPackageById(formData.package);
   const earlyBird = earlyBirdAvailable(promoCode);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return;
     const nextPromoCode = getPromoCodeFromUrl();
     const requestedPackageId = getPackageById(initialPackageId)?.id;
@@ -238,12 +238,15 @@ export function ReservationForm({
   return (
     <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onClick={onClose}>
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reservation-form-title"
         className="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-2xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 bg-white border-b border-stone-200 px-5 sm:px-8 py-5 sm:py-6 flex items-center justify-between z-10">
-          <h2 className="font-display text-2xl sm:text-3xl text-stone-900">{isReservation ? 'Necker Cup Application' : 'Necker Cup Inquiry'}</h2>
-          <button type="button" onClick={onClose} className="w-10 h-10 rounded-full hover:bg-stone-100 flex items-center justify-center transition-colors">
+          <h2 id="reservation-form-title" className="font-display text-2xl sm:text-3xl text-stone-900">{isReservation ? 'Necker Cup Application' : 'Necker Cup Inquiry'}</h2>
+          <button type="button" aria-label="Close package form" onClick={onClose} className="w-10 h-10 rounded-full hover:bg-stone-100 flex items-center justify-center transition-colors">
             <X className="w-6 h-6 text-stone-600" />
           </button>
         </div>
