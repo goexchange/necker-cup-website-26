@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import { useReservationForm } from '@/app/context/ReservationFormContext';
 import { packages } from '@/app/data/packages';
 import { PackageCardFooter } from '@/app/components/PackageCardFooter';
+import { PackageLodgingPhotos } from '@/app/components/PackageLodgingPhotos';
 
 export function PackagesPage() {
   const { openForm } = useReservationForm();
@@ -35,6 +36,7 @@ export function PackagesPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
             {packages.map((pkg) => (
               <div key={pkg.id} className="flex flex-col rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+                <PackageLodgingPhotos packageId={pkg.id} />
                 <p className="font-body text-stone-400 text-xs tracking-widest uppercase mb-4">{pkg.nights}</p>
                 <h3 className="font-display text-2xl lg:text-3xl text-stone-900 mb-4 leading-tight">{pkg.name}</h3>
                 <p className="font-body text-stone-500 mb-8 leading-relaxed text-sm">{pkg.desc}</p>
