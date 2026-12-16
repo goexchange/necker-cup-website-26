@@ -25,17 +25,15 @@ export function ReservationFormProvider({ children }: { children: ReactNode }) {
   const [selectedPackageId, setSelectedPackageId] = useState<string | null>(null);
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Open from ?reserve=1 using the real URL string. Do not strip the param here:
-  // React 18 StrictMode mounts twice; stripping in an effect removes reserve before the
-  // second mount, so the modal never opens in dev and can fail in production builds.
+  // Campaign links open the same form as the package cards. Legacy links
+  // default to inquiries. Leave the parameters intact until the guest closes it.
   useLayoutEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const reserve = params.get('reserve');
-    if (reserveQueryOpensModal(reserve)) {
+    if (reserveQueryOpensModal(searchParams.get('reserve'))) {
+      setRequestType(searchParams.get('requestType') === 'reservation' ? 'reservation' : 'inquiry');
+      setSelectedPackageId(searchParams.get('package'));
       setIsOpen(true);
-      setSelectedPackageId(params.get('package'));
     }
-  }, []);
+  }, [searchParams]);
 
   const openForm = useCallback((packageId?: string, type: RequestType = 'inquiry') => {
     setRequestType(type);
@@ -50,6 +48,7 @@ export function ReservationFormProvider({ children }: { children: ReactNode }) {
     let changed = false;
     if (next.has('reserve')) {
       next.delete('reserve');
+      next.delete('requestType');
       changed = true;
     }
     if (next.has('package')) {

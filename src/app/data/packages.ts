@@ -14,6 +14,7 @@ export type EventPackage = {
   includes: string[];
   /** Price per couple (USD) */
   price: number;
+  earlyBird2027?: number;
   spotsRemaining: number;
   /** ISO date (YYYY-MM-DD) used for “expected sellout” display */
   expectedSelloutDate: string;
@@ -44,6 +45,7 @@ export const packages: EventPackage[] = [
     includes: [...sharedIncludes, 'One 2-person playing team spot to play in the Necker Cup'],
     price: 109750,
     nextYearPrice: 119975,
+    earlyBird2027: 109750,
     spotsRemaining: 0,
     expectedSelloutDate: '2026-09-15',
     nextYearCta: 'Reserve for 2027',
@@ -55,6 +57,7 @@ export const packages: EventPackage[] = [
     desc: 'Stay on Necker Island for 5 nights (November 27 – December 2, 2027). Enjoy meals, events and parties, including the End of the World party, on Necker Island. Watch all the fun of the Necker Cup while mixing and mingling with pros, legends and celebrities.',
     includes: [...sharedIncludes, 'Watch all the fun of the Necker Cup and mix with pros, legends and celebrities'],
     price: 89000,
+    earlyBird2027: 78750,
     spotsRemaining: 1,
     expectedSelloutDate: '2026-10-15',
   },
@@ -79,6 +82,21 @@ export const packages: EventPackage[] = [
     expectedSelloutDate: '2027-11-27',
   },
 ];
+
+// The offer requires a signed agreement and deposit before Jan 15 (BVI time).
+// This only identifies a promotional inquiry. The team still confirms bookings.
+export const EARLY_BIRD_2027 = 'EARLYBIRD2027';
+
+export function earlyBirdAvailable(code: string, now = Date.now()): boolean {
+  return code === EARLY_BIRD_2027 && now < Date.parse('2027-01-15T00:00:00-04:00');
+}
+
+export function getPromoCodeFromUrl(): string {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('promo')?.trim().toUpperCase() ?? '';
+  if (code === EARLY_BIRD_2027 && !earlyBirdAvailable(code)) return '';
+  return /^[A-Z0-9_-]{1,40}$/.test(code) ? code : '';
+}
 
 export function formatPackagePrice(price: number): string {
   return new Intl.NumberFormat('en-US', {

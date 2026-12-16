@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, X } from 'lucide-react';
-import { formatPackagePrice, isPackageSoldOut, packages } from '@/app/data/packages';
+import { EARLY_BIRD_2027, earlyBirdAvailable, formatPackagePrice, getPackageById, getPromoCodeFromUrl, isPackageSoldOut, packages, type EventPackage } from '@/app/data/packages';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL ?? 'https://abhxvgpnwbnfjjdmzqdn.supabase.co';
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY ?? 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFiaHh2Z3Bud2JuZmpqZG16cWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDgwMjQ2NzcsImV4cCI6MjA2MzYwMDY3N30.qDaQbwmpFJKQwn30gVLZChUd6j_TVLn790XGMTrJG_A';
@@ -8,19 +8,12 @@ const MOSKITO_PROMO_CODE = 'MOSKITO10';
 const MOSKITO_PROMO_PACKAGE_ID = 'spectator_moskito';
 const MOSKITO_PROMO_DISCOUNT = 0.1;
 
-function getPromoCodeFromUrl(): string {
-  const rawPromoCode = new URLSearchParams(window.location.search).get('promo');
-  const normalizedPromoCode = rawPromoCode?.trim().toUpperCase() ?? '';
-  return /^[A-Z0-9_-]{1,40}$/.test(normalizedPromoCode) ? normalizedPromoCode : '';
-}
-
-function getPackagePrice(price: number, packageId: string, promoCode: string): number {
-  const qualifiesForMoskitoPromo =
-    promoCode === MOSKITO_PROMO_CODE && packageId === MOSKITO_PROMO_PACKAGE_ID;
-
-  return qualifiesForMoskitoPromo
-    ? Math.round(price * (1 - MOSKITO_PROMO_DISCOUNT))
-    : price;
+function getPackagePrice(pkg: EventPackage, code: string): number {
+  const rate = pkg.nextYearPrice ?? pkg.price;
+  if (earlyBirdAvailable(code)) return pkg.earlyBird2027 ?? rate;
+  return code === MOSKITO_PROMO_CODE && pkg.id === MOSKITO_PROMO_PACKAGE_ID
+    ? Math.round(rate * (1 - MOSKITO_PROMO_DISCOUNT))
+    : rate;
 }
 
 async function insertIntoNeckerCupInquiries(data: {
@@ -102,13 +95,13 @@ export function ReservationForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [promoCode, setPromoCode] = useState('');
+  const selectedPackage = getPackageById(formData.package);
+  const earlyBird = earlyBirdAvailable(promoCode);
 
   useEffect(() => {
     if (!isOpen) return;
     const nextPromoCode = getPromoCodeFromUrl();
-    const requestedPackageId = initialPackageId && packages.some((pkg) => pkg.id === initialPackageId)
-      ? initialPackageId
-      : null;
+    const requestedPackageId = getPackageById(initialPackageId)?.id;
     const nextPackageId = nextPromoCode === MOSKITO_PROMO_CODE
       ? MOSKITO_PROMO_PACKAGE_ID
       : requestedPackageId;
@@ -117,7 +110,7 @@ export function ReservationForm({
     setFormData((prev) => ({
       ...prev,
       requestType: initialRequestType,
-      package: nextPackageId ?? prev.package,
+      package: nextPackageId ?? '',
       numberOfGuests:
         nextPromoCode === MOSKITO_PROMO_CODE
           ? '2'
@@ -147,7 +140,11 @@ export function ReservationForm({
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      const selectedPackage = packages.find((pkg) => pkg.id === formData.package);
+      if (promoCode === EARLY_BIRD_2027 && !earlyBirdAvailable(promoCode)) {
+        setPromoCode('');
+        alert('The Early Bird offer has ended. Please review current pricing before submitting.');
+        return;
+      }
       if (isReservation && !['1', '2'].includes(formData.numberOfGuests)) {
         alert('Choose whether you are attending solo or with a guest.');
         return;
@@ -166,11 +163,12 @@ export function ReservationForm({
       }
       const hasMoskitoPromotion =
         promoCode === MOSKITO_PROMO_CODE && selectedPackage?.id === MOSKITO_PROMO_PACKAGE_ID;
-      const selectedPackagePrice = hasMoskitoPromotion && selectedPackage
-        ? getPackagePrice(selectedPackage.price, selectedPackage.id, promoCode)
+      const selectedPackagePrice = (earlyBird || hasMoskitoPromotion) && selectedPackage
+        ? getPackagePrice(selectedPackage, promoCode)
         : null;
       const messageLines = [
         `Request type: ${requestLabel}`,
+        ...(earlyBird ? ['Event: Necker Cup 2027'] : []),
         ...(isReservation ? [
           `Applicant introduction: ${formData.introduction.trim()}`,
           `Tennis level: ${formData.tennisLevel}`,
@@ -272,9 +270,19 @@ export function ReservationForm({
                   Apply for a spot
                 </label>
               </div>
-              {isReservation && <p className="mt-2 text-sm text-stone-600">Choose a package and tell us a little about yourself. Our team will review your application and follow up about availability and next steps.</p>}
+              {selectedPackage && (
+                <p className="mt-3 text-sm font-medium text-emerald-900" aria-live="polite">
+                  {selectedPackage.name} · {formatPackagePrice(getPackagePrice(selectedPackage, promoCode))} per couple
+                </p>
+              )}
+              {isReservation && <p className="mt-2 text-sm text-stone-600">Tell us a little about yourself. Our team will review your application and follow up about availability and next steps.</p>}
             </fieldset>
-            {promoCode && (
+            {earlyBird ? (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-stone-800" role="status">
+                <strong>Necker Cup 2027 · Early Bird</strong>
+                <p className="mt-1">To secure the offer, sign the booking agreement and pay a 50% deposit before January 15, 2027. The balance is due September 15, 2027.</p>
+              </div>
+            ) : promoCode && (
               <div className="rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4" role="status">
                 <p className="font-body text-xs font-semibold tracking-[0.16em] uppercase text-amber-800 mb-1">
                   Promotion applied: {promoCode}
@@ -318,8 +326,9 @@ export function ReservationForm({
               <h3 className="font-display text-xl text-stone-900 mb-4">Package Selection{!isReservation && ' (optional)'}</h3>
               <div className="space-y-3">
                 {packages.map((pkg) => {
-                  const displayedPrice = getPackagePrice(pkg.price, pkg.id, promoCode);
-                  const isDiscounted = displayedPrice !== pkg.price;
+                  const displayedPrice = getPackagePrice(pkg, promoCode);
+                  const regularPrice = pkg.nextYearPrice ?? pkg.price;
+                  const isDiscounted = displayedPrice !== regularPrice;
 
                   return (
                     <label
@@ -347,10 +356,10 @@ export function ReservationForm({
                         <span className="font-body text-sm text-emerald-800 mt-1 flex flex-wrap items-center gap-2">
                           {isDiscounted ? (
                             <>
-                              <span className="text-stone-500 line-through">{formatPackagePrice(pkg.price)}</span>
+                              <span className="text-stone-500 line-through">{formatPackagePrice(regularPrice)}</span>
                               <span className="font-semibold">{formatPackagePrice(displayedPrice)} per couple (2 guests)</span>
                               <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
-                                10% off
+                                {earlyBird ? 'Early Bird' : '10% off'}
                               </span>
                             </>
                           ) : (
@@ -422,14 +431,14 @@ export function ReservationForm({
               <section aria-labelledby="booking-terms-heading" className="rounded-xl border border-stone-200 bg-stone-50 p-4 font-body text-sm text-stone-700">
                 <h3 id="booking-terms-heading" className="mb-2 font-semibold text-stone-900">Booking terms</h3>
                 <p>Submitting an application does not secure a spot. Your booking is secured only once the formal booking agreement has been signed and the 50% deposit has been received.</p>
-                <p className="mt-2">The remaining balance must be paid in full before September 15, 2027. No payment is collected with this application.</p>
+                <p className="mt-2">{earlyBird ? 'The balance is due September 15, 2027.' : 'The remaining balance must be paid in full before September 15, 2027.'} No payment is collected with this application.</p>
               </section>
             )}
             <div className="pt-6 border-t border-stone-200 flex gap-4">
-              <button type="button" onClick={onClose} className="flex-1 px-6 py-4 rounded-xl border-2 border-stone-300 text-stone-700 font-body font-medium hover:bg-stone-50 transition-all">
+              <button type="button" onClick={onClose} className="flex-1 px-2 sm:px-6 py-4 rounded-xl border-2 border-stone-300 text-stone-700 font-body font-medium hover:bg-stone-50 transition-all">
                 Cancel
               </button>
-              <button type="submit" disabled={isSubmitting} className="flex-1 px-6 py-4 rounded-xl bg-emerald-800 text-white font-body font-medium hover:bg-emerald-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+              <button type="submit" disabled={isSubmitting} className="flex-1 px-2 sm:px-6 py-4 rounded-xl bg-emerald-800 text-white font-body font-medium hover:bg-emerald-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                 {isSubmitting ? 'Submitting...' : isReservation ? 'Submit Application' : 'Send Inquiry'}
               </button>
             </div>

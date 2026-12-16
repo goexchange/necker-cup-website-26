@@ -1,7 +1,9 @@
 import type { EventPackage } from '@/app/data/packages';
 import type { RequestType } from '@/app/context/ReservationFormContext';
 import {
+  earlyBirdAvailable,
   formatPackagePrice,
+  getPromoCodeFromUrl,
   isPackageSoldOut,
   packageDisplaySettings,
 } from '@/app/data/packages';
@@ -15,14 +17,18 @@ export function PackageCardFooter({ pkg, onReserve }: PackageCardFooterProps) {
   const { showPricing, showAvailability } = packageDisplaySettings;
   const soldOut = isPackageSoldOut(pkg);
   const canReserve = !soldOut || Boolean(pkg.nextYearCta);
+  const earlyRate = earlyBirdAvailable(getPromoCodeFromUrl()) ? pkg.earlyBird2027 : undefined;
 
   return (
     <div className="mt-auto space-y-4 border-t border-stone-200 pt-5">
       {showPricing && (
         <div>
-          <p className="font-display text-2xl text-emerald-800">{formatPackagePrice(pkg.nextYearPrice ?? pkg.price)}</p>
+          {earlyRate && <p className="text-sm text-stone-600">Early Bird · <s>{formatPackagePrice(pkg.nextYearPrice ?? pkg.price)}</s></p>}
+          <p className="font-display text-2xl text-emerald-800">{formatPackagePrice(earlyRate ?? pkg.nextYearPrice ?? pkg.price)}</p>
           <p className="font-body text-stone-400 text-xs tracking-wide uppercase mt-1">Per couple</p>
-          {pkg.nextYearPrice !== undefined && <p className="font-body text-sm text-stone-700 mt-2">2027 pricing</p>}
+          {earlyRate ? (
+            <p className="font-body text-sm text-stone-700 mt-2">Sign and pay a 50% deposit before January 15, 2027.</p>
+          ) : pkg.nextYearPrice !== undefined && <p className="font-body text-sm text-stone-700 mt-2">2027 pricing</p>}
         </div>
       )}
 
