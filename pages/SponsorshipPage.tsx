@@ -1,3 +1,4 @@
+import { SponsorRoster } from '@/app/components/SponsorRoster';
 import { Award, TrendingUp, Users, Mail } from 'lucide-react';
 import { useReservationForm } from '@/app/context/ReservationFormContext';
 
@@ -126,40 +127,7 @@ export function SponsorshipPage() {
             </p>
           </div>
 
-          <div className="mb-16">
-            <p className="font-body text-stone-400 text-xs tracking-[0.25em] uppercase text-center mb-8">Presenting Partners</p>
-            <div className="flex flex-wrap justify-center items-center gap-12 lg:gap-20">
-              {sponsors.presenting.map((sponsor) => (
-                <div key={sponsor.name} className="group relative bg-white rounded-2xl px-12 py-10 shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105">
-                  <p className="font-display text-3xl md:text-4xl text-stone-800 group-hover:text-emerald-800 transition-colors mb-2">{sponsor.name}</p>
-                  <p className="font-body text-stone-500 text-sm text-center">{sponsor.tier}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mb-16">
-            <p className="font-body text-stone-400 text-xs tracking-[0.25em] uppercase text-center mb-8">Premier Partners</p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
-              {sponsors.premier.map((sponsor) => (
-                <div key={sponsor.name} className="group relative bg-white rounded-xl p-8 shadow-md hover:shadow-lg transition-all duration-300 flex flex-col items-center justify-center hover:scale-105">
-                  <p className="font-display text-xl md:text-2xl text-stone-700 group-hover:text-emerald-800 transition-colors text-center mb-2">{sponsor.name}</p>
-                  <p className="font-body text-stone-500 text-xs text-center">{sponsor.tier}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p className="font-body text-stone-400 text-xs tracking-[0.25em] uppercase text-center mb-8">Event Partners</p>
-            <div className="flex flex-wrap justify-center items-center gap-8 lg:gap-12">
-              {sponsors.partners.map((sponsor) => (
-                <div key={sponsor} className="group relative">
-                  <p className="font-body text-base md:text-lg text-stone-500 group-hover:text-emerald-800 transition-colors">{sponsor}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <SponsorRoster />
         </div>
       </section>
 

@@ -3,6 +3,7 @@ import React, { useEffect } from 'react';
 import { ReservationFormProvider } from '@/app/context/ReservationFormContext';
 import { Layout } from '@/app/components/Layout';
 import { HomePage } from '@pages/HomePage';
+import { ItineraryPage } from '@pages/ItineraryPage';
 import { PressPage } from '@pages/PressPage';
 import { TennisPage } from '@pages/TennisPage';
 import { CharityPage } from '@pages/CharityPage';
@@ -37,6 +38,7 @@ export default function App() {
             <Route index element={<HomePage />} />
             <Route path="experience" element={<ExperiencePage />} />
             <Route path="packages" element={<PackagesPage />} />
+            <Route path="itinerary/2027" element={<ItineraryPage />} />
             <Route path="press" element={<PressPage />} />
             <Route path="talent" element={<TalentPage />} />
             <Route path="gallery" element={<GalleryPage />} />

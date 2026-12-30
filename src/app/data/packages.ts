@@ -36,6 +36,12 @@ const sharedIncludes = [
   'Enjoy meals, events and parties, including the End of the World party, on Necker Island',
 ];
 
+const campIncludes = [
+  'Daily morning and afternoon tennis and padel clinics led by top teaching professionals',
+  'Instruction and drills for all playing levels',
+  'Spectator access to the Necker Cup Pro-Am',
+];
+
 export const packages: EventPackage[] = [
   {
     id: 'player_necker',
@@ -52,10 +58,10 @@ export const packages: EventPackage[] = [
   },
   {
     id: 'spectator_necker',
-    name: 'Spectator Package — Necker Island',
+    name: 'Camp Package — Necker Island',
     nights: '5 Nights / couple',
-    desc: 'Stay on Necker Island for 5 nights (November 27 – December 2, 2027). Enjoy meals, events and parties, including the End of the World party, on Necker Island. Watch all the fun of the Necker Cup while mixing and mingling with pros, legends and celebrities.',
-    includes: [...sharedIncludes, 'Watch all the fun of the Necker Cup and mix with pros, legends and celebrities'],
+    desc: 'Stay on Necker Island for five nights (November 27 – December 2, 2027). Join daily morning and afternoon tennis or padel clinics led by top teaching professionals, watch the Pro-Am, and enjoy meals, events and parties on Necker Island, including the End of the World party.',
+    includes: ['Five nights on Necker Island', sharedIncludes[1], ...campIncludes],
     price: 89000,
     earlyBird2027: 78750,
     spotsRemaining: 1,
@@ -63,10 +69,10 @@ export const packages: EventPackage[] = [
   },
   {
     id: 'spectator_moskito',
-    name: 'Spectator Package — Branson Estate, Moskito',
+    name: 'Camp Package — Branson Estate, Moskito',
     nights: '5 Nights / couple',
-    desc: 'Stay at the Branson Estate on Moskito Island for 5 nights (November 27 – December 2, 2027). Enjoy meals, events and parties, including the End of the World party, on Necker Island. Watch all the fun of the Necker Cup while mixing and mingling with pros, legends and celebrities.',
-    includes: [...sharedIncludes, 'Watch all the fun of the Necker Cup and mix with pros, legends and celebrities'],
+    desc: 'Stay at the Branson Estate on Moskito Island for five nights (November 27 – December 2, 2027). Join daily morning and afternoon tennis or padel clinics led by top teaching professionals, watch the Pro-Am, and enjoy meals, events and parties on Necker Island, including the End of the World party.',
+    includes: ['Five nights at the Branson Estate on Moskito Island', sharedIncludes[1], ...campIncludes],
     price: 67250,
     spotsRemaining: 8,
     expectedSelloutDate: '2026-10-31',
@@ -75,7 +81,7 @@ export const packages: EventPackage[] = [
     id: 'spectator_saba_bitter_end',
     name: 'Spectator Package — Saba or Bitter End',
     nights: '5 Nights / couple',
-    desc: 'Stay at Saba or Bitter End for five nights, November 27 – December 2, 2027, and watch the Necker Cup Pro-Am as a spectator. Our team will confirm your lodging with you.',
+    desc: 'Stay at Saba Rock or Bitter End for five nights, November 27 – December 2, 2027, and watch the Necker Cup Pro-Am as a spectator. Camp clinics are exclusive to Necker and Moskito guests. Our team will confirm your lodging with you.',
     includes: ['Five nights at Saba or Bitter End', 'Necker Cup Pro-Am spectator access'],
     price: 45000,
     spotsRemaining: 1,

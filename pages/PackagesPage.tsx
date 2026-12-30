@@ -25,7 +25,7 @@ export function PackagesPage() {
             Choose Your <br /><span className="italic">Experience</span>
           </h1>
           <p className="font-body text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
-            November 27 – December 2, 2027. Stay on Necker Island or at the Branson Beach Estate on Moskito Island (5–7 min boat ride).
+            November 27 – December 2, 2027. Camp packages are exclusive to guests staying on Necker or Moskito Island. Saba Rock and Bitter End offer spectator-only accommodation.
           </p>
         </div>
       </section>

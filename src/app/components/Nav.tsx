@@ -7,6 +7,7 @@ const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/experience', label: 'Experience' },
   { to: '/packages', label: 'Packages' },
+  { to: '/itinerary/2027', label: 'Itinerary' },
   { to: '/talent', label: 'Talent' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/sponsorship', label: 'Sponsorship' },
