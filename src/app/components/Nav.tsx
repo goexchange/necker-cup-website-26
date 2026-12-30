@@ -78,7 +78,7 @@ export function Nav() {
             Login
           </a>
           <button
-            onClick={openForm}
+            onClick={() => openForm()}
             className={`font-body text-sm px-4 py-2 sm:px-6 rounded-full transition-all duration-300 whitespace-nowrap ${
               floating
                 ? 'bg-white text-stone-900 hover:bg-stone-100 hover:shadow-lg'

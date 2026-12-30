@@ -232,7 +232,7 @@ export function CharityPage() {
             Together, we can create lasting change.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button onClick={openForm} className="font-body bg-white text-stone-900 px-10 py-4 rounded-full font-medium hover:bg-stone-100 transition-all duration-300 hover:shadow-xl hover:scale-105">
+            <button onClick={() => openForm()} className="font-body bg-white text-stone-900 px-10 py-4 rounded-full font-medium hover:bg-stone-100 transition-all duration-300 hover:shadow-xl hover:scale-105">
               Reserve Your Spot
             </button>
             <button className="font-body border-2 border-white/40 text-white px-10 py-4 rounded-full hover:bg-white/10 transition-all duration-300 backdrop-blur-sm">

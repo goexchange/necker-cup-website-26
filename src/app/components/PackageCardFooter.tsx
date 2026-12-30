@@ -1,3 +1,4 @@
+import { premierLink, usePremier } from '@/app/context/premierHandoff';
 import type { EventPackage } from '@/app/data/packages';
 import type { RequestType } from '@/app/context/ReservationFormContext';
 import {
@@ -39,26 +40,18 @@ export function PackageCardFooter({ pkg, onReserve }: PackageCardFooterProps) {
       )}
 
       <div className="grid gap-2">
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onReserve(pkg.id, 'inquiry');
-          }}
-          className="font-body w-full border border-emerald-800 text-emerald-800 px-6 py-3 rounded-full font-medium hover:bg-emerald-50 transition-colors text-sm"
-        >
-          Inquire
-        </button>
-        {canReserve && <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onReserve(pkg.id, 'reservation');
-          }}
-          className="font-body w-full bg-emerald-800 text-white px-6 py-3 rounded-full font-medium hover:bg-emerald-700 transition-all duration-300 hover:shadow-lg text-sm tracking-wide disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-emerald-800 disabled:hover:shadow-none"
-        >
-          Apply Now
-        </button>}
+        {(['inquiry','reservation'] as const).map(type => {
+          if (type === 'reservation' && !canReserve) return null;
+          const label = type === 'inquiry' ? 'Inquire' : 'Apply Now';
+          const style = 'block text-center font-body w-full px-6 py-3 rounded-full font-medium transition-colors text-sm ' +
+            (type === 'inquiry' ? 'border border-emerald-800 text-emerald-800 hover:bg-emerald-50' : 'bg-emerald-800 text-white hover:bg-emerald-700');
+          return usePremier
+            ? <a key={type} className={style} href={premierLink(pkg.id,type)} onClick={e => e.stopPropagation()}>{label}</a>
+            : <button key={type} className={style} type="button" onClick={e => {
+                e.stopPropagation();
+                onReserve(pkg.id,type);
+              }}>{label}</button>;
+        })}
       </div>
     </div>
   );

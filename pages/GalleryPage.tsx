@@ -196,7 +196,7 @@ export function GalleryPage() {
             Join us for Necker Cup 2026 and become part of this exclusive story.
           </p>
           <button
-            onClick={openForm}
+            onClick={() => openForm()}
             className="font-body bg-emerald-800 text-white px-10 py-4 rounded-full font-medium hover:bg-emerald-900 transition-all duration-300 hover:shadow-xl hover:scale-105"
           >
             Reserve Your Spot

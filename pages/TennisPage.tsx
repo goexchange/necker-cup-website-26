@@ -301,7 +301,7 @@ export function TennisPage() {
             Limited to 148 guests. Pro-Am spots fill quickly for this once-in-a-lifetime tournament.
           </p>
           <button
-            onClick={openForm}
+            onClick={() => openForm()}
             className="font-body bg-white text-stone-900 px-10 py-4 rounded-full font-medium hover:bg-stone-100 transition-all duration-300 hover:shadow-2xl hover:scale-105"
           >
             Reserve Your Spot Now

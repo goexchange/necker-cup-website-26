@@ -1,3 +1,4 @@
+import { premierLink, rememberCampaign, usePremier } from './premierHandoff';
 import { createContext, useContext, useState, useLayoutEffect, useCallback, ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
@@ -28,7 +29,13 @@ export function ReservationFormProvider({ children }: { children: ReactNode }) {
   // Campaign links open the same form as the package cards. Legacy links
   // default to inquiries. Leave the parameters intact until the guest closes it.
   useLayoutEffect(() => {
+    rememberCampaign(searchParams);
     if (reserveQueryOpensModal(searchParams.get('reserve'))) {
+      if (usePremier) {
+        const type = searchParams.get('requestType') === 'reservation' ? 'reservation' : 'inquiry';
+        window.location.replace(premierLink(searchParams.get('package'), type));
+        return;
+      }
       setRequestType(searchParams.get('requestType') === 'reservation' ? 'reservation' : 'inquiry');
       setSelectedPackageId(searchParams.get('package'));
       setIsOpen(true);
@@ -36,6 +43,10 @@ export function ReservationFormProvider({ children }: { children: ReactNode }) {
   }, [searchParams]);
 
   const openForm = useCallback((packageId?: string, type: RequestType = 'inquiry') => {
+    if (usePremier) {
+      window.location.assign(premierLink(typeof packageId === 'string' ? packageId : null, type));
+      return;
+    }
     setRequestType(type);
     setSelectedPackageId(packageId ?? null);
     setIsOpen(true);

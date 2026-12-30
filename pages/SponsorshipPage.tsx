@@ -1,3 +1,4 @@
+import { premierLink, usePremier } from '@/app/context/premierHandoff';
 import { SponsorRoster } from '@/app/components/SponsorRoster';
 import { Award, TrendingUp, Users, Mail } from 'lucide-react';
 import { useReservationForm } from '@/app/context/ReservationFormContext';
@@ -75,6 +76,7 @@ const stats = [
 
 export function SponsorshipPage() {
   const { openForm } = useReservationForm();
+  const inquire = () => usePremier ? window.location.assign(premierLink(null,'sponsorship')) : openForm();
 
   return (
     <div className="min-h-screen bg-stone-50 antialiased">
@@ -166,7 +168,7 @@ export function SponsorshipPage() {
                   ))}
                 </div>
                 <button
-                  onClick={openForm}
+                  onClick={inquire}
                   className="w-full mt-8 px-6 py-3 rounded-full font-body font-medium bg-emerald-800 text-white hover:bg-emerald-700 transition-all duration-300 hover:shadow-lg text-sm tracking-wide"
                 >
                   Inquire for Partnership
@@ -245,7 +247,7 @@ export function SponsorshipPage() {
             Our partnerships team is ready to create a custom package that aligns perfectly with your brand objectives.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button onClick={openForm} className="font-body bg-white text-stone-900 px-10 py-4 rounded-full font-medium hover:bg-stone-100 transition-all duration-300 hover:shadow-2xl hover:scale-105">
+            <button onClick={inquire} className="font-body bg-white text-stone-900 px-10 py-4 rounded-full font-medium hover:bg-stone-100 transition-all duration-300 hover:shadow-2xl hover:scale-105">
               Schedule a Call
             </button>
             <button className="font-body border-2 border-white text-white px-10 py-4 rounded-full hover:bg-white/10 transition-all">

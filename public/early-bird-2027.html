@@ -61,7 +61,7 @@
     <span class="pill">Early Bird Holiday Promotion</span>
     <h1>Five nights at the Necker Cup</h1>
     <p>Book at 2026 rates with a 50% deposit before January 15, 2027</p>
-    <a class="btn" href="https://www.neckercup.com/packages?reserve=1&requestType=reservation&promo=EARLYBIRD2027">Apply for a 2027 spot</a>
+    <a class="btn" href="/packages?reserve=1&page=early-bird&requestType=reservation&promo=EARLYBIRD2027">Apply for a 2027 spot</a>
   </div>
 
   <section class="meta">
@@ -93,8 +93,8 @@
       <p class="where">Necker Island, one team entry for two</p>
       <div class="prices"><span class="now">$109,750</span><span class="was">$119,975</span><span class="save">Save 8.5%</span></div>
       <div class="actions">
-        <a class="btn small" href="https://www.neckercup.com/packages?reserve=1&package=player_necker&requestType=reservation&promo=EARLYBIRD2027">Apply now</a>
-        <a class="btn ghost" href="https://www.neckercup.com/packages?reserve=1&package=player_necker&requestType=inquiry&promo=EARLYBIRD2027">Inquire</a>
+        <a class="btn small" href="/packages?reserve=1&page=early-bird&package=player_necker&requestType=reservation&promo=EARLYBIRD2027">Apply now</a>
+        <a class="btn ghost" href="/packages?reserve=1&page=early-bird&package=player_necker&requestType=inquiry&promo=EARLYBIRD2027">Inquire</a>
       </div>
     </div>
 
@@ -103,8 +103,8 @@
       <p class="where">Necker Island · Daily tennis and padel clinics + spectator access</p>
       <div class="prices"><span class="now">$78,750</span><span class="was">$89,000</span><span class="save">Save 11.5%</span></div>
       <div class="actions">
-        <a class="btn small" href="https://www.neckercup.com/packages?reserve=1&package=spectator_necker&requestType=reservation&promo=EARLYBIRD2027">Apply now</a>
-        <a class="btn ghost" href="https://www.neckercup.com/packages?reserve=1&package=spectator_necker&requestType=inquiry&promo=EARLYBIRD2027">Inquire</a>
+        <a class="btn small" href="/packages?reserve=1&page=early-bird&package=spectator_necker&requestType=reservation&promo=EARLYBIRD2027">Apply now</a>
+        <a class="btn ghost" href="/packages?reserve=1&page=early-bird&package=spectator_necker&requestType=inquiry&promo=EARLYBIRD2027">Inquire</a>
       </div>
     </div>
 
@@ -113,8 +113,8 @@
       <p class="where">Branson Estate, Moskito Island · Daily tennis and padel clinics + spectator access</p>
       <div class="prices"><span class="now">$67,250</span><span class="save same">Same rate as 2026</span></div>
       <div class="actions">
-        <a class="btn small" href="https://www.neckercup.com/packages?reserve=1&package=spectator_moskito&requestType=reservation&promo=EARLYBIRD2027">Apply now</a>
-        <a class="btn ghost" href="https://www.neckercup.com/packages?reserve=1&package=spectator_moskito&requestType=inquiry&promo=EARLYBIRD2027">Inquire</a>
+        <a class="btn small" href="/packages?reserve=1&page=early-bird&package=spectator_moskito&requestType=reservation&promo=EARLYBIRD2027">Apply now</a>
+        <a class="btn ghost" href="/packages?reserve=1&page=early-bird&package=spectator_moskito&requestType=inquiry&promo=EARLYBIRD2027">Inquire</a>
       </div>
     </div>
 
@@ -123,8 +123,8 @@
       <p class="where">Saba Rock or Bitter End</p>
       <div class="prices"><span class="now">$45,000</span><span class="save same">Same rate as 2026</span></div>
       <div class="actions">
-        <a class="btn small" href="https://www.neckercup.com/packages?reserve=1&package=spectator_saba_bitter_end&requestType=reservation&promo=EARLYBIRD2027">Apply now</a>
-        <a class="btn ghost" href="https://www.neckercup.com/packages?reserve=1&package=spectator_saba_bitter_end&requestType=inquiry&promo=EARLYBIRD2027">Inquire</a>
+        <a class="btn small" href="/packages?reserve=1&page=early-bird&package=spectator_saba_bitter_end&requestType=reservation&promo=EARLYBIRD2027">Apply now</a>
+        <a class="btn ghost" href="/packages?reserve=1&page=early-bird&package=spectator_saba_bitter_end&requestType=inquiry&promo=EARLYBIRD2027">Inquire</a>
       </div>
     </div>
 
@@ -134,7 +134,7 @@
   <section class="links">
     <a href="https://portal.neckercup.com/guest-documents/2027/necker-cup-2027-guest-deck.pdf">The 2027 guest deck →<span>Itinerary, accommodations and 2026 highlights.</span></a>
     <a href="https://portal.neckercup.com/room-catalog/2027/necker">Necker Island rooms →<span>See which rooms are open for 2027, updated live.</span></a>
-    <a href="https://www.neckercup.com/packages?reserve=1&requestType=inquiry&promo=EARLYBIRD2027">Ask about a package →<span>Choose a package or send a general inquiry. Our team will follow up.</span></a>
+    <a href="/packages?reserve=1&page=early-bird&requestType=inquiry&promo=EARLYBIRD2027">Ask about a package →<span>Choose a package or send a general inquiry. Our team will follow up.</span></a>
   </section>
 
   <footer>
@@ -144,5 +144,17 @@
   </footer>
 
 </div>
+<script>
+  // Preserve the original campaign on the legacy links, including when the site is in preview.
+  const campaign = new URLSearchParams(location.search);
+  for (const link of document.querySelectorAll('a[href^="/packages?reserve=1"]')) {
+    const url = new URL(link.href);
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','ref']) {
+      const value = campaign.get(key);
+      if (value && /^[a-z0-9 ._-]{1,100}$/i.test(value)) url.searchParams.set(key,value);
+    }
+    link.href = url.href;
+  }
+</script>
 </body>
 </html>

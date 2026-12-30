@@ -502,7 +502,7 @@ export function ExperiencePage() {
             Limited to 148 guests. Spaces fill quickly for this once-in-a-lifetime experience.
           </p>
           <button
-            onClick={openForm}
+            onClick={() => openForm()}
             className="font-body bg-white text-stone-900 px-10 py-4 rounded-full font-medium hover:bg-stone-100 transition-all duration-300 hover:shadow-2xl hover:scale-105"
           >
             Reserve Your Spot Now
